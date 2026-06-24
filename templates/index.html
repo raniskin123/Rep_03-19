@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>ProfileVault — IDOR исправлено</title>
+<style>body{font-family:system-ui;margin:0;background:#f8f9fa}.container{max-width:900px;margin:0 auto;padding:20px}</style></head>
+<body><div class="container"><h1>ProfileVault — IDOR исправлено</h1>
+{% if user.is_authenticated %}
+<p>Пользователь: <b>{{ user.username }}</b></p>
+<p>Приватная заметка: {{ profile.private_note }}</p>
+<p>Попытка открыть <code>/profile/чужой_id/</code> вернёт запрет доступа.</p>
+{% else %}
+<p>Для просмотра профиля нужно войти. Защищённый маршрут: <code>/profile/</code>.</p>
+{% endif %}
+</div></body></html>
